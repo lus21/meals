@@ -1,24 +1,119 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { StatusBar } from "expo-status-bar";
+import { StyleSheet } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+import { Ionicons } from "@expo/vector-icons";
+import { Provider } from "react-redux";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import CategoriesScreen from "../screens/CategoriesScreen";
+import MealsOverviewScreen from "../screens/MealsOverviewScreen";
+import MealDetailScreen from "../screens/MealDetailScreen";
+import FavoritesScreen from "../screens/FavoritesScreen";
+// import FavoritesContextProvider, {
+//   FavoritesContext,
+// } from "./store/context/favorite-context";
+import { store } from "../store/redux/store";
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+const Stack = createNativeStackNavigator();
+const Drawer = createDrawerNavigator();
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+function DrawerNavigator() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Drawer.Navigator
+      screenOptions={{
+        headerTintColor: "white",
+        headerStyle: {
+          backgroundColor: "#351401",
+        },
+        sceneContainerStyle: {
+          backgroundColor: "#3f2f25",
+        },
+        drawerContentStyle: {
+          backgroundColor: "#351401",
+        },
+        drawerInactiveTintColor: "white",
+        drawerActiveTintColor: "#351401",
+        drawerActiveBackgroundColor: "#e4baa1",
+      }}
+    >
+      <Drawer.Screen
+        name="Categories"
+        component={CategoriesScreen}
+        options={{
+          title: "All Categories",
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="list" color={color} size={size} />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Favorites"
+        component={FavoritesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="star" color={color} size={size} />
+          ),
+        }}
+      />
+    </Drawer.Navigator>
   );
 }
+
+export default function RootLayout() {
+  return (
+    <>
+      <StatusBar style="light" />
+      <Provider store={store}>
+        {/* <FavoritesContextProvider> */}
+        <Stack.Navigator
+          screenOptions={{
+            headerTintColor: "white",
+            headerStyle: {
+              backgroundColor: "#351401",
+            },
+            contentStyle: {
+              backgroundColor: "#3f2f25",
+            },
+          }}
+        >
+          <Stack.Screen
+            name="Drawer"
+            component={DrawerNavigator}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="MealsOverview"
+            component={MealsOverviewScreen}
+            // options={({ navigator, route }) => {
+            //   const categoryId = route.params.categoryId;
+            //   return {
+            //     title: categoryId,
+            //   };
+            // }}
+          />
+          <Stack.Screen
+            name="MealDetails"
+            component={MealDetailScreen}
+            options={{
+              title: "About the Meal",
+            }}
+            // options={{
+            //   headerRight: () => (
+            //     <Button
+            //       style={{ color: "white", marginRight: 16 }}
+            //       title="Fav"
+            //     />
+            //   ),
+            // }}
+          />
+        </Stack.Navigator>
+        {/* </FavoritesContextProvider> */}
+      </Provider>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({});

@@ -1,1 +1,10 @@
-{ "recommendations": ["expo.vscode-expo-tools"] }
+{
+  "recommendations": [
+    // React Native Tools
+    "msjsdiag.vscode-react-native",
+    // ESLint
+    "dbaeumer.vscode-eslint",
+    // Prettier - Code formatter
+    "esbenp.prettier-vscode"
+  ]
+}
